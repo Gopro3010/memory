@@ -27,7 +27,7 @@ void inicializar_tablero(ttablero *tablero)
     {
         printf("Quieres mostrar el tablero destapado para realizar pruebas [Y/N]? ");
         scanf("%c%*c", &tablero->pruebas);
-    } while (tablero->pruebas != 'Y' || tablero->pruebas != 'y' || tablero->pruebas != 'N' || tablero->pruebas != 'n');
+    } while (tablero->pruebas != 'Y' && tablero->pruebas != 'y' && tablero->pruebas != 'N' && tablero->pruebas != 'n');
     //
     inicializar_casillas(tablero);
 }
