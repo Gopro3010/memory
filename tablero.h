@@ -1,0 +1,21 @@
+#ifndef TABLERO_H
+#define TABLERO_H
+
+#include "casilla.h"
+#define TAMANYO_MAX 10
+#define MIN_PAREJAS 2
+#define MAX_PAREJAS 50
+
+typedef struct
+{
+    int ncartas, nfil, ncol;
+    char pruebas;
+    tcasilla m_tablero[TAMANYO_MAX][TAMANYO_MAX];
+} ttablero;
+
+void inicializar_tablero(ttablero *tablero);
+void tamanyo_tablero(ttablero *tablero);
+void inicializar_casillas(ttablero *tablero);
+void imprimir_tablero(ttablero tablero);
+
+#endif
