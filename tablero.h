@@ -2,7 +2,7 @@
 #define TABLERO_H
 
 #include "casilla.h"
-#define TAMANYO_MAX 10
+#define TAMANYO_MAX 50
 #define MIN_PAREJAS 2
 #define MAX_PAREJAS 50
 
@@ -17,5 +17,7 @@ void inicializar_tablero(ttablero *tablero);
 void tamanyo_tablero(ttablero *tablero);
 void inicializar_casillas(ttablero *tablero);
 void imprimir_tablero(ttablero tablero);
+void mezclar_tablero(ttablero *tablero);
+void realizar_jugada(ttablero *tablero);
 
 #endif

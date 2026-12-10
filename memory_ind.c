@@ -1,4 +1,5 @@
 #include "tablero.h"
+#include "azar.h"
 
 /*
  *
@@ -16,6 +17,12 @@
 int main()
 {
     ttablero juego;
+
+    inicializar_azar();
     inicializar_tablero(&juego);
-    imprimir_tablero(juego);
+    while (juego.ncartas > 0)
+    {
+        imprimir_tablero(juego);
+        realizar_jugada(&juego);
+    }
 }

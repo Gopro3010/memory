@@ -1,6 +1,8 @@
 #include <stdio.h>
 #include "tablero.h"
 #include "casilla.h"
+#include "azar.h"
+#include "colores.h"
 
 void inicializar_tablero(ttablero *tablero)
 {
@@ -16,12 +18,13 @@ void inicializar_tablero(ttablero *tablero)
     tamanyo_tablero(tablero);
     //
     printf("BUSCAR PAREJAS DE LAS SIGUIENTES LETRAS: ");
-    for (i = 'A'; i < parejas + 'A' - 1 && i <= 'Z'; i++)
-        printf("%c-", i);
-    if (parejas > NLETRAS)
-        for (i = 'a'; i < parejas + 'a' - 27; i++)
-            printf("%c-", i);
-    printf("%c\n", i);
+    for (i = 0; i < parejas; i++)
+    {
+        if (i > 0)
+            printf("-");
+        printf("%c", imprimir_letra(i));
+    }
+    printf("\n");
     //
     do
     {
@@ -30,6 +33,7 @@ void inicializar_tablero(ttablero *tablero)
     } while (tablero->pruebas != 'Y' && tablero->pruebas != 'y' && tablero->pruebas != 'N' && tablero->pruebas != 'n');
     //
     inicializar_casillas(tablero);
+    mezclar_tablero(tablero);
 }
 
 void tamanyo_tablero(ttablero *tablero)
@@ -54,16 +58,11 @@ void inicializar_casillas(ttablero *tablero)
     for (i = 0; i < tablero->nfil; i++)
         for (j = 0; j < tablero->ncol; j++)
         {
-            // Les lletres de la casella
-            if (count < NLETRAS)
-                tablero->m_tablero[i][j].letra = 'A' + count;
-            else
-                tablero->m_tablero[i][j].letra = 'a' - NLETRAS + count;
+            tablero->m_tablero[i][j].letra = imprimir_letra(count);
             count++;
-            // Reiniciar en arribar a la meitat
+            // Reiniciar al llegar a la mitad
             if (count == tablero->ncartas / 2)
                 count = 0;
-            // Inicialitzar l'estat
             tablero->m_tablero[i][j].estado = TAPADA;
         }
 }
@@ -72,7 +71,8 @@ void imprimir_tablero(ttablero tablero)
 {
     int i, j;
 
-    printf("    ");
+    limpiar_pantalla();
+    printf("\n    ");
     for (j = 0; j < tablero.ncol; j++)
         printf("%03d ", j);
     printf("\n");
@@ -96,4 +96,44 @@ void imprimir_tablero(ttablero tablero)
         }
         printf("\n");
     }
+}
+
+void mezclar_tablero(ttablero *tablero)
+{
+    int i, j, num_azar, f2, c2;
+
+    for (i = 0; i < tablero->nfil; i++)
+        for (j = 0; j < tablero->ncol; j++)
+        {
+            num_azar = numero_al_azar(tablero->ncartas);
+            f2 = num_azar / tablero->ncol;
+            c2 = num_azar % tablero->ncol;
+
+            intercanviar_casillas(&tablero->m_tablero[i][j], &tablero->m_tablero[f2][c2]);
+        }
+}
+
+void realizar_jugada(ttablero *tablero)
+{
+    int f1, c1, f2, c2;
+
+    do
+    {
+        printf("\nPrimera carta a destapar [fila-columna]: ");
+        scanf("%d-%d%*c", &f1, &c1);
+    } while (f1 < 0 || c1 < 0 || f1 > tablero->nfil || c1 > tablero->ncol || tablero->m_tablero[f1][c1].estado != TAPADA);
+
+    tablero->m_tablero[f1][c1].estado = DESTAPADA;
+    imprimir_tablero(*tablero);
+
+    do
+    {
+        printf("\nSegunda carta a destapar [fila-columna]: ");
+        scanf("%d-%d%*c", &f2, &c2);
+    } while (f2 < 0 || c2 < 0 || f2 > tablero->nfil || c2 > tablero->ncol || tablero->m_tablero[f2][c2].estado != TAPADA);
+
+    tablero->m_tablero[f2][c2].estado = DESTAPADA;
+    imprimir_tablero(*tablero);
+
+    // Comparació de les dues caselles
 }
