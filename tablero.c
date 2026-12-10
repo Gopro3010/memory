@@ -10,7 +10,7 @@ void inicializar_tablero(ttablero *tablero)
 
     do
     {
-        printf("Con cuantas parejas de cartas quieres jugar [2-50]: ");
+        printf("Con cuantas parejas de cartas quieres jugar [%d-%d]: ", MIN_PAREJAS, MAX_PAREJAS);
         scanf("%d%*c", &parejas);
     } while (parejas < MIN_PAREJAS || parejas > MAX_PAREJAS);
     tablero->ncartas = 2 * parejas;
@@ -121,7 +121,7 @@ void realizar_jugada(ttablero *tablero)
     {
         printf("\nPrimera carta a destapar [fila-columna]: ");
         scanf("%d-%d%*c", &f1, &c1);
-    } while (f1 < 0 || c1 < 0 || f1 > tablero->nfil || c1 > tablero->ncol || tablero->m_tablero[f1][c1].estado != TAPADA);
+    } while (f1 < 0 || c1 < 0 || f1 >= tablero->nfil || c1 >= tablero->ncol || tablero->m_tablero[f1][c1].estado != TAPADA);
 
     tablero->m_tablero[f1][c1].estado = DESTAPADA;
     imprimir_tablero(*tablero);
@@ -130,7 +130,7 @@ void realizar_jugada(ttablero *tablero)
     {
         printf("\nSegunda carta a destapar [fila-columna]: ");
         scanf("%d-%d%*c", &f2, &c2);
-    } while (f2 < 0 || c2 < 0 || f2 > tablero->nfil || c2 > tablero->ncol || tablero->m_tablero[f2][c2].estado != TAPADA);
+    } while (f2 < 0 || c2 < 0 || f2 >= tablero->nfil || c2 >= tablero->ncol || tablero->m_tablero[f2][c2].estado != TAPADA);
 
     tablero->m_tablero[f2][c2].estado = DESTAPADA;
     imprimir_tablero(*tablero);
