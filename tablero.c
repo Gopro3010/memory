@@ -34,6 +34,7 @@ void inicializar_tablero(ttablero *tablero)
     //
     inicializar_casillas(tablero);
     mezclar_tablero(tablero);
+    tablero->nfallos = 0;
 }
 
 void tamanyo_tablero(ttablero *tablero)
@@ -113,10 +114,11 @@ void mezclar_tablero(ttablero *tablero)
         }
 }
 
-void realizar_jugada(ttablero *tablero)
+void realizar_jugada(ttablero *tablero, tjugadores *js)
 {
-    int f1, c1, f2, c2;
+    int f1, c1, f2, c2, exit;
 
+    printf("Juega el jugador J%d (%s)\n", js->turno + 1, js->juga[js->turno].nom);
     do
     {
         printf("\nPrimera carta a destapar [fila-columna]: ");
@@ -135,5 +137,48 @@ void realizar_jugada(ttablero *tablero)
     tablero->m_tablero[f2][c2].estado = DESTAPADA;
     imprimir_tablero(*tablero);
 
-    // Comparació de les dues caselles
+    exit = comparar_casillas(tablero->m_tablero[f1][c1], tablero->m_tablero[f2][c2]);
+    if (exit == 1)
+    {
+        tablero->m_tablero[f1][c1].estado = VACIA;
+        tablero->m_tablero[f2][c2].estado = VACIA;
+        tablero->ncartas = tablero->ncartas - 2;
+        js->juga[js->turno].puntos++; // Augmentar la puntuació
+        cambiar_color_fondo(YELLOW);
+        printf("\nPAREJA CONSEGUIDA\nPulse <enter> para seguir jugando\n");
+        cambiar_color_fondo_default();
+        scanf("%*c");
+    }
+    else if (exit == 0)
+    {
+        tablero->m_tablero[f1][c1].estado = TAPADA;
+        tablero->m_tablero[f2][c2].estado = TAPADA;
+        tablero->nfallos++;
+        pasar_turno(js);
+        cambiar_color_fondo(YELLOW);
+        printf("\nOHHH! NO SON PAREJA\nPulse <enter> para seguir jugando\n");
+        cambiar_color_fondo_default();
+        scanf("%*c");
+    }
+}
+
+void resultados(ttablero tablero)
+{
+    float eficiencia;
+
+    printf("\nPARTIDA FINALIZADA!\n\nNumero de fallos = %d\n", tablero.nfallos);
+    if(tablero.nfallos == 0)
+        eficiencia = 100;
+    else
+        eficiencia = ((tablero.nfil * tablero.ncol / 2) - 1) / tablero.nfallos * 100;
+    printf("Eficiencia = %.1f ", eficiencia);
+
+    if (eficiencia >= 80)
+        printf("(MEMORIA EXCELENTE)\n");
+    else if (eficiencia >= 60)
+        printf("(BUENA MEMORIA)\n");
+    else if (eficiencia >= 40)
+        printf("(MEMORIA MEDIA)\n");
+    else
+        printf("(POCA MEMORIA, BAJA RETENCION)\n");
 }

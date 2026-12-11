@@ -25,4 +25,7 @@ int main()
         imprimir_tablero(juego);
         realizar_jugada(&juego);
     }
+
+    imprimir_tablero(juego);
+    resultados(juego);
 }

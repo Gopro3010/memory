@@ -43,3 +43,11 @@ void intercanviar_casillas(tcasilla *c1, tcasilla *c2)
     *c1 = *c2;
     *c2 = aux;
 }
+
+int comparar_casillas(tcasilla c1, tcasilla c2)
+{
+    if (c1.letra == c2.letra)
+        return 1;
+    else
+        return 0;
+}

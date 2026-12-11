@@ -15,5 +15,6 @@ typedef struct
 char imprimir_letra(int i);
 void mostrar_casilla(tcasilla casilla, char prueba);
 void intercanviar_casillas(tcasilla *c1, tcasilla *c2);
+int comparar_casillas(tcasilla c1, tcasilla c2);
 
 #endif
