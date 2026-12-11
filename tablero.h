@@ -20,6 +20,5 @@ void inicializar_casillas(ttablero *tablero);
 void imprimir_tablero(ttablero tablero);
 void mezclar_tablero(ttablero *tablero);
 void realizar_jugada(ttablero *tablero, tjugadores *js);
-void resultados(ttablero tablero);
 
 #endif

@@ -118,10 +118,13 @@ void realizar_jugada(ttablero *tablero, tjugadores *js)
 {
     int f1, c1, f2, c2, exit;
 
-    printf("Juega el jugador J%d (%s)\n", js->turno + 1, js->juga[js->turno].nom);
+    cambiar_color_fondo(YELLOW);
+    printf("\nJuega el jugador J%d (%s):\n", js->turno + 1, js->juga[js->turno].nom);
+    cambiar_color_fondo_default();
+
     do
     {
-        printf("\nPrimera carta a destapar [fila-columna]: ");
+        printf("Primera carta a destapar [fila-columna] (ej: 1-0): ");
         scanf("%d-%d%*c", &f1, &c1);
     } while (f1 < 0 || c1 < 0 || f1 >= tablero->nfil || c1 >= tablero->ncol || tablero->m_tablero[f1][c1].estado != TAPADA);
 
@@ -130,7 +133,7 @@ void realizar_jugada(ttablero *tablero, tjugadores *js)
 
     do
     {
-        printf("\nSegunda carta a destapar [fila-columna]: ");
+        printf("\nSegunda carta a destapar [fila-columna] (ej: 2-1): ");
         scanf("%d-%d%*c", &f2, &c2);
     } while (f2 < 0 || c2 < 0 || f2 >= tablero->nfil || c2 >= tablero->ncol || tablero->m_tablero[f2][c2].estado != TAPADA);
 
@@ -160,25 +163,4 @@ void realizar_jugada(ttablero *tablero, tjugadores *js)
         cambiar_color_fondo_default();
         scanf("%*c");
     }
-}
-
-void resultados(ttablero tablero)
-{
-    float eficiencia;
-
-    printf("\nPARTIDA FINALIZADA!\n\nNumero de fallos = %d\n", tablero.nfallos);
-    if(tablero.nfallos == 0)
-        eficiencia = 100;
-    else
-        eficiencia = ((tablero.nfil * tablero.ncol / 2) - 1) / tablero.nfallos * 100;
-    printf("Eficiencia = %.1f ", eficiencia);
-
-    if (eficiencia >= 80)
-        printf("(MEMORIA EXCELENTE)\n");
-    else if (eficiencia >= 60)
-        printf("(BUENA MEMORIA)\n");
-    else if (eficiencia >= 40)
-        printf("(MEMORIA MEDIA)\n");
-    else
-        printf("(POCA MEMORIA, BAJA RETENCION)\n");
 }
